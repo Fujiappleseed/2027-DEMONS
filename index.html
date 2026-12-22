@@ -3,18 +3,87 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Welcome</title>
+<title>Motorcycle Video</title>
+
 <style>
-html,body{margin:0;background:#000;overflow:hidden;height:100%;}
-video{position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;}
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+#container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: black;
+}
+
+#overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,.25);
+    cursor: pointer;
+    transition: opacity .3s;
+}
+
+.play-button {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.92);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 30px rgba(0,0,0,.45);
+}
+
+.play-button::before {
+    content: "";
+    margin-left: 8px;
+    border-style: solid;
+    border-width: 20px 0 20px 34px;
+    border-color: transparent transparent transparent black;
+}
 </style>
 </head>
+
 <body>
-<video autoplay muted playsinline controls>
-<source src="motogift.mp4" type="video/mp4">
+
+<div id="container">
+
+<video id="video" playsinline preload="auto">
+    <source src="motogift.mp4" type="video/mp4">
 </video>
+
+<div id="overlay">
+    <div class="play-button"></div>
+</div>
+
+</div>
+
 <script>
-const v=document.querySelector("video");
-v.addEventListener("click",()=>{v.muted=false;v.play();});
+const video = document.getElementById("video");
+const overlay = document.getElementById("overlay");
+
+overlay.addEventListener("click", () => {
+    overlay.style.display = "none";
+    video.muted = false;
+    video.play();
+});
 </script>
-</body></html>
+
+</body>
+</html>
